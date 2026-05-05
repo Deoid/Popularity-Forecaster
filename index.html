@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Trend Forecaster</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Time Series Showcase</p>
+      <h1>Social Media Google Trends Popularity Forecaster</h1>
+      <p>Explore trend patterns, forecast future interest, and compare forecasting strategies with an interactive visualization.</p>
+      <div class="hero-actions">
+        <a href="#forecast-panel" class="btn btn-primary">View Forecast</a>
+        <a href="#insights" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card">
+        <span>Data source</span>
+        <strong>Sample Google Trends index for "social media".</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="forecast-panel" class="section panel">
+      <div class="panel-text">
+        <h2>Forecasting & Analysis</h2>
+        <p>Choose a dataset, select a forecasting model, and tune the forecast parameters. Watch how each approach predicts the next months of relative trend popularity.</p>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="dataset-select">Dataset</label>
+          <select id="dataset-select">
+            <option value="socialMedia">Social Media Popularity</option>
+            <option value="viralHashtag">Viral Hashtag Momentum</option>
+            <option value="streamingVideo">Streaming Video Buzz</option>
+            <option value="mobileApp">Mobile App Interest</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="model-select">Forecast model</label>
+          <select id="model-select">
+            <option value="sma">Simple Moving Average</option>
+            <option value="expSmooth">Exponential Smoothing</option>
+            <option value="seasonalNaive">Seasonal Repeats</option>
+            <option value="linearTrend">Linear Trend</option>
+          </select>
+        </div>
+        <div class="control-group" id="param-group">
+          <label for="param-control" id="param-label">Window size</label>
+          <input id="param-control" type="range" min="2" max="12" step="1" value="3" />
+          <small><span id="param-value">3</span> months</small>
+        </div>
+        <div class="control-group">
+          <label for="horizon-range">Forecast horizon: <span id="horizon-value">6</span> months</label>
+          <input id="horizon-range" type="range" min="3" max="18" step="1" value="6" />
+        </div>
+        <div class="control-group checkbox-group">
+          <label>
+            <input id="show-confidence" type="checkbox" checked />
+            Show forecast confidence band
+          </label>
+        </div>
+        <div class="control-group checkbox-group">
+          <label>
+            <input id="compare-models" type="checkbox" />
+            Compare all models
+          </label>
+        </div>
+        <button id="update-btn" class="btn btn-primary">Update Forecast</button>
+      </div>
+
+      <div class="model-summary">
+        <div>
+          <h3 id="selected-model-name">Simple Moving Average</h3>
+          <p id="model-description">A rolling average model that smooths short-term fluctuations and projects recent behavior forward.</p>
+        </div>
+        <div class="model-tags">
+          <span class="tag" id="data-source-tag">Source: sample Google Trends</span>
+          <span class="tag" id="series-length-tag">24 months historic data</span>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <canvas id="trendChart"></canvas>
+      </div>
+
+      <div class="table-card">
+        <h3>Data snapshot</h3>
+        <p>Review the latest historical values and model forecasts in a compact table.</p>
+        <div class="table-scroll">
+          <table id="data-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Actual</th>
+                <th>Forecast</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="section insights">
+      <h2>How It Works</h2>
+      <div class="insight-grid">
+        <article>
+          <h3>Trend Data</h3>
+          <p>Each dataset is modeled as monthly popularity scores inspired by Google Trends. Different topics show different seasonality, spikes, and momentum.</p>
+        </article>
+        <article>
+          <h3>Forecast Models</h3>
+          <p>Use average-based, smoothing, seasonal repeat, or linear regression forecasts to compare how each method adapts to data patterns.</p>
+        </article>
+        <article>
+          <h3>Decision Support</h3>
+          <p>The dashboard highlights forecast outcomes, confidence, and volatility so you can compare methods before acting on future predictions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section metrics">
+      <h2>Forecast Summary</h2>
+      <div class="metrics-grid" id="summary-cards">
+        <div class="metric-card">
+          <p>Latest measured score</p>
+          <strong id="latest-value">--</strong>
+        </div>
+        <div class="metric-card">
+          <p>Forecast end score</p>
+          <strong id="forecast-end">--</strong>
+        </div>
+        <div class="metric-card">
+          <p>Projected change</p>
+          <strong id="projected-change">--</strong>
+        </div>
+        <div class="metric-card">
+          <p>Forecast model</p>
+          <strong id="forecast-type">--</strong>
+        </div>
+        <div class="metric-card">
+          <p>Recent volatility</p>
+          <strong id="forecast-volatility">--</strong>
+        </div>
+        <div class="metric-card">
+          <p>Trend slope</p>
+          <strong id="trend-slope">--</strong>
+        </div>
+        <div class="metric-card">
+          <p>Best-fitting model</p>
+          <strong id="best-model">--</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built to showcase time series analysis and forecasting within an interactive web experience.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
